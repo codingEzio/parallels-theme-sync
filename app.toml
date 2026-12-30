@@ -1,0 +1,18 @@
+id = "parallels-theme-sync"
+name = "M-ParallelsThemeSync"
+kind = "daemon"
+status = "active"
+managed = true
+exempt = false
+autostart = true
+data_paths = ["@project/Local"]
+config_paths = ["~/.local/bin/parallels-theme-sync"]
+git_policy = "private"
+paths = "portable"
+
+[backup]
+"policy" = "preserve in place"
+
+[run]
+"cmd" = ["~/.local/bin/parallels-theme-sync", "--watch", "Windows 11", "/usr/local/bin/prlctl"]
+"launchd" = { "KeepAlive" = true, "LimitLoadToSessionType" = "Aqua", "ProcessType" = "Background" }
